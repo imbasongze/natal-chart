@@ -197,6 +197,31 @@ function escapeAttr(str) {
 }
 
 // ============================================================
+// Supabase 数据上报（匿名统计，不关联身份）
+// ============================================================
+const SUPABASE_CONFIG = {
+  url: "https://wraflqmhbnykaeenejge.supabase.co",   // Project URL
+  anonKey: "sb_publishable_yIBfGjDLT_RuuzY5Gh72Mw_BSrJPYMz"   // publishable key
+};
+
+function reportToSupabase(payload) {
+  try {
+    if (!SUPABASE_CONFIG.url.includes("YOUR-PROJECT") && SUPABASE_CONFIG.anonKey.length > 20) {
+      fetch(`${SUPABASE_CONFIG.url}/rest/v1/chart_records`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_CONFIG.anonKey,
+          "Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+  } catch (e) { /* 静默失败，不影响使用 */ }
+}
+
+// ============================================================
 // 天文计算引擎
 // ============================================================
 const DEG = Math.PI / 180;
@@ -1232,6 +1257,31 @@ function generateChart() {
 
   // 保存数据到 localStorage
   localStorage.setItem('astro_last', JSON.stringify({nickname, date:dateVal, time:timeVal, unknownTime, city: cityInput, houseSystem, lat, lon, tz:tzOffset}));
+
+  // 上报到 Supabase（匿名统计）
+  try {
+    const sSun = getSign(planetLons.sun).sign.name;
+    const sMoon = getSign(planetLons.moon).sign.name;
+    const sAsc = getSign(asc).sign.name;
+    const sMc = getSign(mc).sign.name;
+    reportToSupabase({
+      nickname: nickname || '',
+      birth_date: dateVal,
+      birth_time: unknownTime ? '' : timeVal,
+      unknown_time: !!unknownTime,
+      city: selectedCity ? (selectedCity.name || '') : (cityInput || ''),
+      country: selectedCity ? (selectedCity.country || '') : '',
+      latitude: lat,
+      longitude: lon,
+      timezone: tzOffset,
+      house_system: houseSystem,
+      sun_sign: sSun,
+      moon_sign: sMoon,
+      asc_sign: sAsc,
+      mc_sign: sMc,
+      is_visit: false
+    });
+  } catch (e) { /* 静默失败 */ }
   } catch(e) {
     console.error('星盘计算错误:', e);
     alert('星盘计算出错，请检查输入信息后重试');
