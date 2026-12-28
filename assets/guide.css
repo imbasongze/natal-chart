@@ -1,0 +1,79 @@
+/* 首页提示、初次引导、试读。沿用全站的颜色和排版变量。 */
+.house-label { gap:11px; flex-wrap:wrap }
+.house-label .help {
+  color:var(--gold); padding:3px 9px; min-height:28px; gap:5px;
+  font-size:12px; font-weight:400; border:1px solid var(--line-gold); border-radius:8px;
+  background:#e9be8209;
+}
+.help .icon { width:14px; height:14px }
+.help::after {
+  content:""; width:6px; height:6px; margin:-3px 2px 0 3px;
+  border:solid currentColor; border-width:0 1.25px 1.25px 0; transform:rotate(45deg)
+}
+.help[aria-expanded=true]::after { transform:rotate(225deg); margin-top:3px }
+.help[aria-expanded=true],.help:hover { background:#e9be8218 }
+#systems {
+  font-size:13px; line-height:1.8; letter-spacing:0; font-weight:400; color:#c8d2e5;
+  padding:15px; background:#070e203d; border:1px solid var(--line); border-radius:10px;
+}
+#systems dl>div { display:grid; gap:6px; grid-template-columns:5em minmax(0,1fr); margin-top:10px }
+#systems dt { font-weight:500; color:var(--gold-light) }
+
+#guide-overlay,#example-preview {
+  background:radial-gradient(ellipse at 10% 0%,#24365690,transparent 60%),#101c33;
+  border-color:#b8c9f039; box-shadow:0 28px 95px #02061488;
+}
+:is(#guide-overlay,#example-preview) h2 { display:flex; gap:11px; align-items:center; padding-right:24px }
+:is(#guide-overlay,#example-preview) h2 .icon { width:25px; height:25px; color:var(--gold) }
+:is(#guide-overlay,#example-preview) form .btn { width:100%; margin-top:18px }
+#guide-overlay ol { list-style:none; display:grid; gap:19px; margin:22px 0 }
+#guide-overlay li { display:flex; gap:14px }
+#guide-overlay li .icon {
+  height:34px; width:34px; border:1px solid var(--line-gold); border-radius:50%;
+  padding:7px; background:#e9be8208; color:var(--gold)
+}
+#guide-overlay h3 { margin:3px 0 0; color:var(--gold-light) }
+#guide-overlay li p { margin-top:4px; line-height:1.8 }
+#guide-overlay .guide-note,#example-preview .preview-tip {
+  font-size:12px; color:var(--text-dim); line-height:1.75; padding-top:14px; border-top:1px solid var(--line)
+}
+#example-preview { width:530px }
+#example-birth { margin:4px 0 0; color:var(--text-dim); letter-spacing:.04em }
+.example-overview { display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:7%; margin:12px 0 18px }
+#example-wheel .chart-shell { margin:0 }
+#example-signs>div { display:flex; align-items:center; justify-content:space-between; padding:13px 0; gap:4px }
+#example-signs>div+div { border-top:1px solid var(--line) }
+#example-signs dt { display:flex; align-items:center; gap:9px; color:var(--text-dim); font-size:14px }
+#example-signs .zodiac { width:24px; height:24px; color:var(--gold) }
+#example-signs dd { color:var(--gold-light); font:700 19px var(--serif) }
+#example-options { width:100% }
+#example-options button { padding-inline:0; flex:1 }
+#example-reading { min-height:9.4em }
+#example-reading h3 { margin:20px 0 0; color:var(--gold-light); font-size:18px }
+#example-reading p { margin-top:6px }
+#example-preview .preview-tip { margin-top:12px; text-align:center }
+@media (max-width:500px) {
+  #guide-overlay li { gap:10px }
+  #guide-overlay li .icon { width:28px; height:28px; padding:5px }
+  #guide-overlay ol { margin:18px 0; gap:14px }
+  #guide-overlay h3 { margin-top:1px }
+  #example-birth { font-size:13px }
+  .example-overview { gap:5%; grid-template-columns:1fr 1fr }
+  #example-signs>div { padding:9px 0 }
+  #example-signs dt { gap:4px; font-size:12px }
+  #example-signs dd { font-size:16px }
+  #example-signs .zodiac { width:18px; height:18px }
+  #example-reading { min-height:0 }
+  #example-reading h3 { font-size:17px }
+}
+@media (max-width:370px) {
+  #example-options button { font-size:12px }
+  #example-signs>div { padding:6px 0 }
+  #example-signs dd { font-size:14px }
+  #example-signs .zodiac { width:15px; height:15px }
+  #systems dl>div { display:block }
+}
+@media (max-height:540px) {
+  #example-wheel { max-width:140px; margin:auto }
+  #example-signs>div { padding-block:7px }
+}

@@ -1,5 +1,7 @@
 .DS_Store
 *.log
 *.png
+!assets/media/**/*.png
+/node_modules/
 verify*.py
 INSTRUCTIONS*.md
